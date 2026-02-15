@@ -1,0 +1,25 @@
+//TECN091A JOB (DEV),'DANI',CLASS=A,                   
+//             MSGCLASS=A,MSGLEVEL=(1,1),NOTIFY=&SYSUID  
+//STEP1    EXEC PGM=IEBCOPY                              
+//SYSPRINT DD SYSOUT=*                                   
+//SYSUT1   DD DSN=TECN091.MYLIB.JCL1,DISP=SHR            
+//SYSUT2   DD DSN=TECN091.MYLIB.BACKUP.JCL1,                   
+//            DISP=(NEW,CATLG,DELETE),                   
+//            SPACE=(TRK,(5,5,5),RLSE),               
+//            UNIT=SYSDA,VOL=SER=ZAPRD4,                 
+//            DCB=(DSORG=PO,RECFM=FB,LRECL=80,BLKSIZE=800)
+//SYSIN    DD *                                          
+      COPY INDD=SYSUT1,OUTDD=SYSUT2                      
+/*     
+//STEP2   EXEC PGM=IEBCOPY
+//SYSPRINT DD SYSOUT=*
+//INPDS    DD DISP=SHR,DSN=TECN091.MYLIB.JCL1
+//OUTPDS   DD DISP=SHR,DSN=TECN091.MYLIB.JCL1
+//SYSIN    DD *
+  COPY INDD=INPDS,OUTDD=OUTPDS
+/* 
+//STEP3   EXEC PGM=IEFBR14
+//DD1      DD  DSN=TECN091.MYLIB.BACKUP.JCL1,
+//             DISP=(OLD,DELETE)
+
+ 

@@ -1,0 +1,13 @@
+//TECN091D JOB (DEV),'COPY DATASET',NOTIFY=&SYSUID      
+//STEP01   EXEC PGM=IEBGENER                      
+//SYSPRINT DD SYSOUT=*                            
+//SYSUT1   DD DSN=TECN091.EMPDET.COPY.PS1,DISP=SHR            
+//         DD DSN=TECN091.MYDATA.PS1,DISP=SHR            
+//SYSUT2   DD DSN=TECN091.EMPDET.ALL.PS1,             
+//            DISP=(NEW,CATLG,DELETE),            
+//            SPACE=(TRK,(1,1),RLSE),           
+//            UNIT=3390,VOL=SER=ZAPRD4,           
+//            DCB=(DSORG=PS,RECFM=FB,LRECL=80,BLKSIZE=0)                      
+//SYSIN   DD DUMMY
+
+ 
